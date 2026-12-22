@@ -127,6 +127,43 @@ footer{margin-top:28px;color:#777;font-size:12px}
   </div>
 </section>
   
+<section class="model-papers" id="app-store">
+  <h2>📱 APP STORE</h2>
+  <input
+    type="text"
+    id="appSearch"
+    placeholder="🔍 Search apps..."
+    oninput="searchApps()"
+    style="width:100%;padding:14px;border-radius:10px;border:1px solid #777;background:#202020;color:white;font-size:16px;"
+  >
+
+  <div id="appResults">
+    <div class="class-card app-card">
+      <h3>CapCut</h3>
+      <p>Video Editing Application</p>
+      <a class="btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">DOWNLOAD</a>
+    </div>
+  </div>
+  <p id="noApp" style="display:none;">App not found!</p>
+</section>
+
+<script>
+function searchApps() {
+  const query = document.getElementById("appSearch").value.toLowerCase();
+  const apps = document.querySelectorAll(".app-card");
+  let found = false;
+
+  apps.forEach(app => {
+    const match = app.innerText.toLowerCase().includes(query);
+    app.style.display = match ? "block" : "none";
+    if (match) found = true;
+  });
+
+  document.getElementById("noApp").style.display =
+    found ? "none" : "block";
+}
+</script>
+
 </main>
 </body>
 </html>
